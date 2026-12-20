@@ -1,0 +1,11 @@
+CAPAS DO CATÁLOGO DE FILMES — REEL360
+
+As imagens abaixo são frames publicados nos itens do Internet Archive correspondentes aos filmes. A lista de obras, fontes e justificativas de domínio público/licença continua em Library/PD-SOURCES.txt e Streaming/README-PTBR.txt. O Reel360 não usa logotipo, marca nem arte oficial da Netflix.
+
+- great-train-robbery.jpg — frame de The Great Train Robbery (1903), item: https://archive.org/details/the-great-train-robbery-1903. Arquivo do frame: https://archive.org/download/the-great-train-robbery-1903/the-great-train-robbery-1903.thumbs/The%20Great%20Train%20Robbery%20%281903%29_000660.jpg. Referência adicional Library of Congress: https://www.loc.gov/item/00694220/.
+- safety-last.jpg — frame de Safety Last! (1923), item: https://archive.org/details/silent-safety-last. Arquivo do frame: https://archive.org/download/silent-safety-last/silent-safety-last.thumbs/Safety%20Last%21_003834.jpg. Ver detalhes de situação da obra e cópia selecionada no README de streaming.
+- the-boat.jpg — frame de The Boat (1921), item declarado como domínio público: https://archive.org/details/TheBoat. Arquivo do frame: https://archive.org/download/TheBoat/TheBoat.thumbs/The_Boat_000180.jpg.
+- the-balloonatic.jpg — frame de The Balloonatic (1923), item declarado como domínio público: https://archive.org/details/TheBalloonatic. Arquivo do frame: https://archive.org/download/TheBalloonatic/TheBalloonatic.thumbs/The_Balloonatic_000600.jpg.
+- neighbors.jpg — frame de Neighbors (1920), item com declaração Public Domain / Creative Commons publicdomain: https://archive.org/details/Neighbors. Arquivo do frame: https://archive.org/download/Neighbors/Neighbors.thumbs/frigoNeighbors_000180.jpg.
+
+As capas são decorativas e não mudam os endereços de streaming nem a seleção de fontes. Os Reels do tomate são originais, gerados para o Reel360 e incluídos separadamente na área Library/Reels.

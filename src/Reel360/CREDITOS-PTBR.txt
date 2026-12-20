@@ -1,0 +1,34 @@
+REEL360 0.4.0 — CRÉDITOS E LICENÇAS
+
+Feito com Xbox360ADK — https://github.com/Digiex/Xbox360ADK
+Required Notice: Copyright 2026 Digiex (https://github.com/Digiex/Xbox360ADK)
+
+O Reel360 é um projeto pessoal, sem fins comerciais, construído com o
+Xbox 360 Homebrew App Development Kit (Xbox360ADK), da Digiex, licenciado
+sob a PolyForm Noncommercial License 1.0.0 com condição adicional de
+referência visível ao kit. O texto completo da licença está em
+Licenses/LICENSE-Xbox360ADK.txt. O crédito também aparece no rodapé da
+tela inicial do aplicativo.
+
+Componentes de terceiros incluídos no pacote (cada um sob sua licença;
+textos em Licenses/THIRD-PARTY-NOTICES.md e Licenses/runtime/):
+- .NET 10 runtime e bibliotecas (port Xenon) — MIT
+- Avalonia e MicroCom.Runtime — MIT
+- Fonte Inter (Avalonia.Fonts.Inter) — SIL Open Font License 1.1
+- SkiaSharp/HarfBuzzSharp — MIT; Skia — BSD 3-Clause; HarfBuzz — MIT
+- xsdk e vulkan4xenon — MIT
+- OpenSSL — Apache License 2.0
+- zlib-ng — zlib License; Brotli — MIT
+- newlib — licenças permissivas estilo BSD
+- Bibliotecas de runtime do GCC — GPL 3 com GCC Runtime Library Exception
+- FFmpeg (em adkmedia.dll) — LGPL 2.1 ou posterior; ver COPYING.LGPLv2.1
+  e FFMPEG-NOTICE.txt ao lado do executável. A adkmedia.dll é uma DLL
+  carregada em tempo de execução e pode ser substituída pelo usuário.
+
+Filmes em streaming: obras em domínio público ou com licença livre,
+hospedadas no Internet Archive; cada título do catálogo indica direitos
+e fonte. Capas em Assets/Movies/: frames dos itens correspondentes no
+Internet Archive (ver Assets/Movies/SOURCES-PTBR.txt).
+
+Este projeto não tem afiliação com a Microsoft, com a Netflix nem com
+qualquer serviço de streaming comercial.

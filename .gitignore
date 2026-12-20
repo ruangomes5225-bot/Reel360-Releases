@@ -1,0 +1,20 @@
+# Build do .NET / ADK
+bin/
+obj/
+staging/
+*.zip
+*.zip.sha256
+*.user
+.vs/
+
+# NUNCA versionar chave privada de assinatura OTA (nem qualquer segredo)
+*.pem
+*.key
+*private*
+.keys/
+
+# Assets binários chegam via src/assets.tar.gz.b64 (snapshot push só aceita
+# UTF-8) e são extraídos pelo workflow/localmente — não versionar os
+# arquivos decodificados enquanto essa rota temporária existir.
+src/Reel360/SplashScreenImage.png
+src/Reel360/Assets/**/*.jpg

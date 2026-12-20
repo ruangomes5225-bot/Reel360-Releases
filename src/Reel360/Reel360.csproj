@@ -1,0 +1,49 @@
+<Project Sdk="Adk360.Sdk/1.0.2">
+  <!--
+    Reel360 0.4.0 — projeto real recriado a partir do código reconstruído.
+    O Adk360.Sdk 1.0.2 (NuGet) traz Adk360.Platform/Controls, o runtime Xenon
+    e fixa o Avalonia em 12.2.1 exato (Adk360.Platform é compilado contra os
+    internos dessa versão); por isso não há PackageReference de Avalonia aqui:
+    ele já vem do SDK do kit, na versão certa. Ver ../../docs/BUILD.md.
+    Splash: SplashScreenImage.png ao lado do projeto vira splash.raw no build.
+    app.txt/names.txt/files.txt são gerados pelo build do kit — não vão no repo.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Reel360</AssemblyName>
+    <RootNamespace>Reel360</RootNamespace>
+    <!-- adkmedia.dll (+ .relocs, COPYING.LGPLv2.1, FFMPEG-NOTICE.txt) ao lado do default.xex -->
+    <Adk360Media>true</Adk360Media>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- Versão: manter em sincronia com UpdateService.CurrentVersion -->
+    <Version>0.4.0</Version>
+    <AssemblyVersion>0.4.0.0</AssemblyVersion>
+    <FileVersion>0.4.0.0</FileVersion>
+    <InformationalVersion>0.4.0</InformationalVersion>
+    <Company>Reel360</Company>
+    <Product>Reel360</Product>
+    <Title>Reel360</Title>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Capas dos filmes embutidos, previews dos Reels e fontes/licenças das capas -->
+    <None Include="Assets\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Documentação do streaming (o catálogo remoto já vem ligado no código) -->
+    <None Include="Streaming\README-PTBR.txt" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Textos do pacote: instalação manual única + créditos/licenças -->
+    <None Include="INSTALACAO-PTBR.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="CREDITOS-PTBR.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Licenses\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!--
+    Library de demonstração (Reels do Tomate) NÃO entra neste projeto:
+    a instalação manual/OTA preserva a Library existente do usuário, e
+    manter ~7 MB de MP4 fora do repositório deixa o build leve. Decisão
+    documentada em ../../docs/BUILD.md; para reincluir amostras, basta
+    adicionar Library\Reels\Reel360-Reel-0.4.0-*.mp4 como None acima.
+  -->
+</Project>

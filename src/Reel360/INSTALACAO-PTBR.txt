@@ -1,0 +1,37 @@
+REEL360 0.4.0 — INSTALAÇÃO MANUAL (UMA ÚNICA VEZ)
+
+Por que manual desta vez
+A chave privada que assinava as atualizações até a 0.3.15 foi perdida.
+A 0.4.0 já traz uma chave pública nova embutida; por segurança, a versão
+instalada no Xbox (0.3.15) não aceita atualização assinada com a chave
+nova. Por isso esta versão é instalada manualmente uma única vez.
+Da 0.4.0 em diante, as atualizações voltam a chegar sozinhas pelo
+aplicativo (OTA), assinadas com a chave nova.
+
+O que mudou na 0.4.0
+- Área FILMES redesenhada: destaque no topo, fileiras por categoria,
+  navegação com setas entre fileiras, detalhes antes de assistir e
+  busca por título.
+- Catálogo de filmes remoto ligado por padrão (GitHub Pages do projeto),
+  com categorias e capas remotas; filmes novos entram pelo catálogo,
+  sem atualizar o aplicativo. Sem internet, voltam os 5 filmes embutidos.
+- MÚSICA ganhou os submodos KARAOKÊ (letra sincronizada de arquivo .lrc
+  com o mesmo nome do MP3, ao lado dele ou em Library/Karaoke/) e BALADA
+  (playlist aleatória contínua dos MP3 locais com visual animado).
+  LB/RB troca o submodo dentro de MÚSICA.
+- Crédito ao Xbox360ADK no rodapé da tela inicial e em CREDITOS-PTBR.txt.
+
+Como instalar
+1. Copie a pasta Reel360 deste pacote para o Xbox (USB/Aurora/FTP),
+   por cima da pasta Reel360 existente, substituindo os arquivos do
+   aplicativo. NÃO apague a pasta Library: seus filmes, Reels, MP3 e
+   letras .lrc ficam preservados.
+2. Abra o Reel360 pelo default.xex, como antes.
+3. Confira o chip "VERSÃO 0.4.0" na tela inicial.
+
+Observações
+- Este pacote não traz vídeos de demonstração na Library; o que já
+  estava no seu Xbox continua lá.
+- Streaming de filmes usa internet e não salva o filme no console.
+- Ainda não testado em todos os cenários de hardware; se algo travar,
+  anote a área/tela e avise para correção na próxima atualização OTA.
