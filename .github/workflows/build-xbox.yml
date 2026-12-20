@@ -1,1 +1,87 @@
 
+name: Build Reel360 (Xbox 360)
+
+# Só gera artifact para revisão. NÃO publica release, NÃO atualiza
+# manifesto OTA, NÃO publica catálogo e NÃO assina nada — publicação é
+# um passo manual separado. Este repositório também é o canal OTA/Pages
+# (manifest-v2.json, index.html na raiz): o build não toca nesses arquivos.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - ".github/workflows/build-xbox.yml"
+
+permissions:
+  contents: read
+
+env:
+  VERSION: "0.4.0"
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extrair assets binários (capas, previews, splash)
+        # Os binários viajam como texto base64 em src/assets.tar.gz.b64
+        # porque o snapshot push usado para subir o código só aceita
+        # arquivos UTF-8. Rota temporária — ver docs/BUILD.md.
+        run: |
+          set -euo pipefail
+          base64 -d src/assets.tar.gz.b64 | tar -xzf - -C src/Reel360
+          test -f src/Reel360/SplashScreenImage.png
+          count=$(find src/Reel360/Assets -name '*.jpg' | wc -l)
+          echo "capas/previews extraídos: $count"
+          test "$count" -eq 22
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore (Adk360.Sdk 1.0.2 + Avalonia 12.2.1 via NuGet)
+        run: dotnet restore src/Reel360/Reel360.csproj
+
+      - name: Build Release (pacote em src/Reel360/bin/Release/xbox)
+        run: dotnet build src/Reel360/Reel360.csproj -c Release --no-restore
+
+      - name: Conferir saída do build
+        run: |
+          set -euo pipefail
+          pkg="src/Reel360/bin/Release/xbox"
+          ls -la "$pkg"
+          for f in default.xex Reel360.dll adkmedia.dll app.txt splash.raw \
+                   INSTALACAO-PTBR.txt CREDITOS-PTBR.txt; do
+            test -f "$pkg/$f" || { echo "FALTA no pacote: $f"; exit 1; }
+          done
+          # Nenhuma chave privada pode ir no pacote (só a pública, no código).
+          if grep -rIl "BEGIN.*PRIVATE KEY" "$pkg" ; then
+            echo "ERRO: chave privada encontrada na saída do build"; exit 1
+          fi
+
+      - name: Montar ZIP no layout do pacote 0.3.15 (pasta Reel360/ na raiz)
+        run: |
+          set -euo pipefail
+          rm -rf staging
+          mkdir -p staging/Reel360
+          cp -a src/Reel360/bin/Release/xbox/. staging/Reel360/
+          (cd staging && zip -r "../Reel360-${VERSION}-Xbox360.zip" Reel360)
+          sha256sum "Reel360-${VERSION}-Xbox360.zip" | tee "Reel360-${VERSION}-Xbox360.zip.sha256"
+          unzip -l "Reel360-${VERSION}-Xbox360.zip" | tail -n 5
+
+      - name: Upload artifact (ZIP + pasta do pacote, para revisão)
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel360-${{ env.VERSION }}-xbox
+          path: |
+            Reel360-${{ env.VERSION }}-Xbox360.zip
+            Reel360-${{ env.VERSION }}-Xbox360.zip.sha256
+            staging/Reel360
+          if-no-files-found: error
+          retention-days: 30
